@@ -1,0 +1,67 @@
+2026-04-24 00:21:28,479 | INFO | ======================================================================
+2026-04-24 00:21:28,479 | INFO | ETRM SELECTION AGENT — START
+2026-04-24 00:21:28,480 | INFO | Client: Exxon Mobil
+2026-04-24 00:21:28,480 | INFO | ======================================================================
+2026-04-24 00:21:28,480 | INFO | Loading ETRM master data from: data/etrm_master_data.xlsx
+2026-04-24 00:21:32,712 | INFO | Loaded 5 ETRM systems from master data.
+2026-04-24 00:21:32,713 | INFO | Loading competitor benchmarking data from: data/competitor_benchmarking.xlsx
+2026-04-24 00:21:32,731 | INFO | Loaded 3 competitor records.
+2026-04-24 00:21:32,732 | INFO | Loading RTM from: data/sample_rtm.xlsx
+2026-04-24 00:21:32,750 | INFO | Loaded 7 RTM requirements.
+2026-04-24 00:21:32,751 | INFO | RTMParser: Starting requirement parsing...
+2026-04-24 00:21:32,752 | INFO | RTMParser: Dimension 'tradable_products_coverage' boost = 1.2 (driven by 'Critical' priority requirement)
+2026-04-24 00:21:32,752 | INFO | RTMParser: Dimension 'erp_integration_strength' boost = 1.2 (driven by 'Critical' priority requirement)
+2026-04-24 00:21:32,752 | INFO | RTMParser: Dimension 'instruments_coverage' boost = 1.1 (driven by 'High' priority requirement)
+2026-04-24 00:21:32,753 | INFO | RTMParser: Dimension 'deployment_fit' boost = 1.2 (driven by 'Critical' priority requirement)
+2026-04-24 00:21:32,753 | INFO | RTMParser: Parsed 7 requirements across 5 functional areas.
+2026-04-24 00:21:32,757 | INFO | EligibilityEngine: Starting eligibility evaluation...
+2026-04-24 00:21:32,759 | INFO | [ELIGIBILITY] Endur | hybrid_deployment | PASS | Supports Hybrid: ['Cloud', 'On-Premise', 'Hybrid']
+2026-04-24 00:21:32,760 | INFO | [ELIGIBILITY] Endur | sap_integration | PASS | SAP integration level: Strong
+2026-04-24 00:21:32,760 | INFO | [ELIGIBILITY] Endur | physical_trading | PASS | Physicals instrument found in: ['futures', 'options', 'swaps', 'physicals']
+2026-04-24 00:21:32,761 | INFO | [ELIGIBILITY] Endur | user_capacity | PASS | Supports 500 users — requirement is 200
+2026-04-24 00:21:32,770 | INFO | [ELIGIBILITY] RightAngle | hybrid_deployment | PASS | Supports Hybrid: ['Cloud', 'On-Premise', 'Hybrid']
+2026-04-24 00:21:32,771 | INFO | [ELIGIBILITY] RightAngle | sap_integration | PASS | SAP integration level: Moderate
+2026-04-24 00:21:32,771 | INFO | [ELIGIBILITY] RightAngle | physical_trading | PASS | Physicals instrument found in: ['futures', 'options', 'swaps', 'physicals']
+2026-04-24 00:21:32,771 | INFO | [ELIGIBILITY] RightAngle | user_capacity | PASS | Supports 300 users — requirement is 200
+2026-04-24 00:21:32,776 | INFO | [ELIGIBILITY] Allegro | hybrid_deployment | PASS | Supports Hybrid: ['Cloud', 'Hybrid']
+2026-04-24 00:21:32,776 | INFO | [ELIGIBILITY] Allegro | sap_integration | PASS | SAP integration level: Moderate
+2026-04-24 00:21:32,776 | INFO | [ELIGIBILITY] Allegro | physical_trading | PASS | Physicals instrument found in: ['futures', 'options', 'swaps', 'physicals']
+2026-04-24 00:21:32,776 | INFO | [ELIGIBILITY] Allegro | user_capacity | PASS | Supports 250 users — requirement is 200
+2026-04-24 00:21:32,780 | INFO | [ELIGIBILITY] CTRM Cloud | hybrid_deployment | FAIL | Does NOT support Hybrid — supported modes: ['Cloud']
+2026-04-24 00:21:32,780 | WARNING | [DISQUALIFIED] CTRM Cloud | Reason: FAIL: Hybrid deployment not supported
+2026-04-24 00:21:32,780 | INFO | [ELIGIBILITY] OpenLink Findur | hybrid_deployment | PASS | Supports Hybrid: ['On-Premise', 'Hybrid']
+2026-04-24 00:21:32,781 | INFO | [ELIGIBILITY] OpenLink Findur | sap_integration | PASS | SAP integration level: Strong
+2026-04-24 00:21:32,781 | INFO | [ELIGIBILITY] OpenLink Findur | physical_trading | PASS | Physicals instrument found in: ['futures', 'options', 'swaps', 'physicals']
+2026-04-24 00:21:32,781 | INFO | [ELIGIBILITY] OpenLink Findur | user_capacity | PASS | Supports 400 users — requirement is 200
+2026-04-24 00:21:32,796 | INFO | EligibilityEngine: 4 systems eligible, 1 disqualified.
+2026-04-24 00:21:32,798 | INFO | ScoringEngine: Starting weighted scoring...
+2026-04-24 00:21:32,799 | INFO | [SCORE] Endur | tradable_products_coverage | Raw=100.0 | Weight=30% | Weighted=30.00 | Endur covers 6/6 required products (100%): ['Crude Oil', 'Refined Products', 'LNG', 'NGL', 'Petrochemicals', 'Renewables']
+2026-04-24 00:21:32,800 | INFO | [SCORE] Endur | instruments_coverage | Raw=100.0 | Weight=20% | Weighted=20.00 | Endur supports 4/4 required instruments (100%): ['Futures', 'Options', 'Swaps', 'Physicals']
+2026-04-24 00:21:32,808 | INFO | [SCORE] Endur | deployment_fit | Raw=100.0 | Weight=10% | Weighted=10.00 | Endur exactly matches client's 'Hybrid' deployment requirement
+2026-04-24 00:21:32,809 | INFO | [SCORE] Endur | regional_coverage | Raw=100.0 | Weight=5% | Weighted=5.00 | Endur covers 3/3 client regions (100%): ['North America', 'Europe', 'South America']
+2026-04-24 00:21:32,809 | INFO | ScoringEngine: Endur — Final Score: 100.00/100
+2026-04-24 00:21:32,810 | INFO | [SCORE] RightAngle | tradable_products_coverage | Raw=66.7 | Weight=30% | Weighted=20.00 | RightAngle covers 4/6 required products (67%): ['Crude Oil', 'Refined Products', 'LNG', 'NGL']
+2026-04-24 00:21:32,810 | INFO | [SCORE] RightAngle | instruments_coverage | Raw=100.0 | Weight=20% | Weighted=20.00 | RightAngle supports 4/4 required instruments (100%): ['Futures', 'Options', 'Swaps', 'Physicals']
+2026-04-24 00:21:32,816 | INFO | [SCORE] RightAngle | deployment_fit | Raw=100.0 | Weight=10% | Weighted=10.00 | RightAngle exactly matches client's 'Hybrid' deployment requirement
+2026-04-24 00:21:32,816 | INFO | [SCORE] RightAngle | regional_coverage | Raw=66.7 | Weight=5% | Weighted=3.33 | RightAngle covers 2/3 client regions (67%): ['North America', 'Europe']
+2026-04-24 00:21:32,817 | INFO | ScoringEngine: RightAngle — Final Score: 84.73/100
+2026-04-24 00:21:32,818 | INFO | [SCORE] Allegro | tradable_products_coverage | Raw=66.7 | Weight=30% | Weighted=20.00 | Allegro covers 4/6 required products (67%): ['Crude Oil', 'Refined Products', 'NGL', 'Renewables']
+2026-04-24 00:21:32,818 | INFO | [SCORE] Allegro | instruments_coverage | Raw=100.0 | Weight=20% | Weighted=20.00 | Allegro supports 4/4 required instruments (100%): ['Futures', 'Options', 'Swaps', 'Physicals']
+2026-04-24 00:21:32,825 | INFO | [SCORE] Allegro | deployment_fit | Raw=100.0 | Weight=10% | Weighted=10.00 | Allegro exactly matches client's 'Hybrid' deployment requirement
+2026-04-24 00:21:32,825 | INFO | [SCORE] Allegro | regional_coverage | Raw=66.7 | Weight=5% | Weighted=3.33 | Allegro covers 2/3 client regions (67%): ['North America', 'Europe']
+2026-04-24 00:21:32,825 | INFO | ScoringEngine: Allegro — Final Score: 83.23/100
+2026-04-24 00:21:32,826 | INFO | [SCORE] OpenLink Findur | tradable_products_coverage | Raw=83.3 | Weight=30% | Weighted=25.00 | OpenLink Findur covers 5/6 required products (83%): ['Crude Oil', 'Refined Products', 'LNG', 'NGL', 'Petrochemicals']
+2026-04-24 00:21:32,827 | INFO | [SCORE] OpenLink Findur | instruments_coverage | Raw=100.0 | Weight=20% | Weighted=20.00 | OpenLink Findur supports 4/4 required instruments (100%): ['Futures', 'Options', 'Swaps', 'Physicals']
+2026-04-24 00:21:32,832 | INFO | [SCORE] OpenLink Findur | deployment_fit | Raw=100.0 | Weight=10% | Weighted=10.00 | OpenLink Findur exactly matches client's 'Hybrid' deployment requirement
+2026-04-24 00:21:32,832 | INFO | [SCORE] OpenLink Findur | regional_coverage | Raw=66.7 | Weight=5% | Weighted=3.33 | OpenLink Findur covers 2/3 client regions (67%): ['North America', 'Europe']
+2026-04-24 00:21:32,832 | INFO | ScoringEngine: OpenLink Findur — Final Score: 100.00/100
+2026-04-24 00:21:32,837 | INFO | ShortlistingEngine: Selecting shortlist...
+2026-04-24 00:21:32,838 | INFO | [SHORTLIST] Rank #1 | Endur | Total Score=100.00
+2026-04-24 00:21:32,838 | INFO | [SHORTLIST] Rank #2 | OpenLink Findur | Total Score=100.00
+2026-04-24 00:21:32,838 | INFO | [SHORTLIST] Rank #3 | RightAngle | Total Score=84.73
+2026-04-24 00:21:32,840 | INFO | BenchmarkingEngine: Building competitor benchmarking report...
+2026-04-24 00:21:32,842 | INFO | BenchmarkingEngine: Benchmarked 3 competitors.
+2026-04-24 00:21:32,845 | INFO | ReportGenerator: Generating all pages...
+2026-04-24 00:21:32,845 | INFO | ReportGenerator: All pages generated.
+2026-04-24 00:21:32,887 | INFO | PPTBuilder: Building PowerPoint presentation...
+2026-04-24 00:21:32,936 | INFO | PPTBuilder: Saved presentation to output_files/Exxon_Mobil_ETRM_Report.pptx
